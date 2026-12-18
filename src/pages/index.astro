@@ -5,7 +5,7 @@ import ContrastGuide from '../components/Guide.astro'
 import { contrast, ramp } from '../color.js'
 const colors = ['#4935D4','#E7E3FF']
 const score = contrast(colors[0],colors[1])
-const github = 'https://github.com/' + (process.env.GITHUB_REPOSITORY || 'anliberant')
+const github = 'https://github.com/Color-Contrast-Checker/color-contrast-checker.github.io'
 const title = 'Color Contrast Checker – WCAG 2.2 AA & AAA | ContrastKit'
 const description = 'Check the contrast ratio between text and background colors. Test WCAG 2.2 AA and AAA requirements, preview your colors and share an accessible color pair.'
 const preview = new URL('/og-image.png', Astro.site).href
@@ -49,7 +49,9 @@ const schema = {'@context':'https://schema.org','@type':'WebApplication',name:'C
   <a class="logo" href="/"><img src="/favicon.svg" width="34" height="34" alt=""/>ContrastKit</a>
   <a href="#guide" aria-label="WCAG guide"><span>WCAG</span> guide</a>
   <button id="theme" aria-label="Dark mode"><span>Dark</span><span>Light</span></button>
-  <button id="share">Share<span> link</span></button>
+  <a id="star" href={github} target="_blank" rel="noopener noreferrer" aria-label="Star ContrastKit on GitHub (opens in a new tab)">
+    <span aria-hidden="true">★</span> Star<span class="destination">on GitHub</span>
+  </a>
 </nav></header>
 <main id="checker">
   <div class="intro">

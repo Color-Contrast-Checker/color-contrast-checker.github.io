@@ -118,12 +118,6 @@ $('#fix').onclick = () => {
     }
   }
 }
-$('#share').onclick = () => {
-  const link = new URL(location.origin+location.pathname)
-  link.searchParams.set('fg',colors[0].slice(1))
-  link.searchParams.set('bg',colors[1].slice(1))
-  copy(link.href,'Link copied')
-}
 $('#edit').onclick = () => {
   $('#example').focus()
   window.getSelection()?.selectAllChildren($('#example'))

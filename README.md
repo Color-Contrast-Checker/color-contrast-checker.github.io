@@ -22,6 +22,6 @@ These two grays look almost identical on white. Only one passes WCAG AA for norm
 1. **Pick your colors.** Paste HEX codes or use the color picker. Move either lightness slider to see the ratio update instantly.
 2. **Read the results.** Check AA and AAA for normal and large text, plus AA for essential icons and controls.
 3. **Preview your own words.** Replace the sample text with a real label or message. Swap the colors to see how the reverse combination reads.
-4. **Share the exact pair.** Copy a HEX value into your design or send a link to a teammate. Your custom preview text stays out of the link.
+4. **Share the exact pair.** Copy the URL from your browser’s address bar and send it to a teammate. Your custom preview text stays out of the link.
 
 ContrastKit runs in your browser. No account or installation required.

@@ -21,9 +21,11 @@ nav{height:76px;gap:20px}
 nav a:hover{color:var(--accent)}
 #theme{position:relative;padding:0 10px;margin-left:13px}
 #theme:before{content:'';position:absolute;left:-16px;height:22px;border-left:1px solid var(--line)}
-#share,#fix{background:var(--ink);color:var(--surface);padding:0 17px}
-#share span{margin-left:-4px}
-#share:hover,#fix:hover{opacity:.85}
+#star,#fix{background:var(--ink);color:var(--surface);padding:0 17px}
+#star{height:40px;border-radius:10px;white-space:nowrap;gap:5px}
+#star [aria-hidden]{font-size:17px;line-height:1;margin-right:2px}
+#star:focus-visible,#fix:focus-visible{outline-color:var(--accent)}
+#star:hover,#fix:hover{opacity:.85}
 .intro,.top,summary{justify-content:space-between}
 .intro{margin:48px 0 28px;align-items:flex-end;gap:16px}
 h1,h2,p{margin:0}
@@ -95,10 +97,10 @@ p a{display:inline;color:var(--accent);text-decoration:underline;font-size:inher
  .logo{font-size:18px;gap:5px}
  .logo img{width:27px;height:27px}
  #theme{margin:0;padding:0 4px;font-size:12px}
- #theme:before,#share span{display:none}
- #share{padding:0 10px;gap:5px;height:36px}
- nav a,#share{font-size:12px}
- nav a[aria-label]{gap:3px}
+ #theme:before{display:none}
+ #star{padding:0 10px;gap:3px;height:36px}
+ nav a{font-size:12px}
+ nav a[href="#guide"]{gap:3px}
  .intro p{font-size:14px}
  h1{font-size:clamp(24px,7.5vw,36px)}
  .pair,.results{grid-template-columns:1fr}
@@ -119,8 +121,11 @@ p a{display:inline;color:var(--accent);text-decoration:underline;font-size:inher
  .sample{display:block}
  h2{font-size:20px}
 }
+@media(max-width:500px){
+ #star .destination{display:none}
+}
 @media(max-width:440px){
- nav a[aria-label] span{display:none}
+ nav a[href="#guide"] span{display:none}
  nav{gap:5px}
  .logo{font-size:16px}
  .code input{font-size:min(36px,10vw)}
