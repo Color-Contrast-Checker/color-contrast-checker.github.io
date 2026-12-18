@@ -1,0 +1,142 @@
+---
+import { contrast } from '../color.js'
+
+const examples = [
+  ['#777777', '#FFFFFF', 'Gray caption'],
+  ['#767676', '#FFFFFF', 'Darker caption'],
+  ['#FFFFFF', '#2563EB', 'Blue button'],
+  ['#FFCC00', '#0F172A', 'Dark theme'],
+]
+const sections = [
+  ['requirements', 'AA and AAA thresholds'],
+  ['examples', 'Color pair examples'],
+  ['how-to', 'Checking a design'],
+  ['ratio', 'Contrast formula'],
+  ['faq', 'Common questions'],
+]
+---
+<article id="guide" aria-label="WCAG contrast guide">
+  <aside>
+    <div class="contents">
+      <strong>WCAG contrast guide</strong>
+      {sections.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
+      <a href="#checker">Back to the checker</a>
+    </div>
+  </aside>
+  <div class="chapters">
+    <section id="requirements">
+      <h2>What contrast ratio does WCAG 2.2 require?</h2>
+      <p>For most web text, aim for at least <strong>4.5:1 for AA</strong> or <strong>7:1 for AAA</strong>. Start here for paragraphs, form labels, captions and button text. A lower threshold applies to large text because its larger letter shapes are easier to distinguish from the background.</p>
+      <table aria-label="Minimum contrast ratios by WCAG level">
+        <thead><tr><th scope="col">Content</th><th scope="col">AA</th><th scope="col">AAA</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Normal text</th><td>4.5:1</td><td>7:1</td></tr>
+          <tr><th scope="row">Large text</th><td>3:1</td><td>4.5:1</td></tr>
+          <tr><th scope="row">Essential icons and controls</th><td>3:1</td><td>Same as AA</td></tr>
+        </tbody>
+      </table>
+      <h3>What counts as large text?</h3>
+      <p>For typical Latin fonts, the cutoff is 18 pt (24 CSS pixels) at regular weight or 14 pt (about 18.67 CSS pixels) in bold. A 20 px regular heading still needs 4.5:1 for AA. If that same heading is bold, it qualifies for the 3:1 threshold. Check the size at each breakpoint, especially when a desktop heading shrinks on a phone.</p>
+      <p>See the W3C criteria for <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">minimum text contrast</a>,
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">enhanced text contrast</a> and
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">non-text contrast</a>. The last criterion has no additional AAA threshold.</p>
+    </section>
+    <section id="examples">
+      <h2>Color contrast examples you can test</h2>
+      <p>Select a pair to load both HEX values into the checker. Each result below applies to normal text at level AA.</p>
+      <div class="pairs">
+        {examples.map(([fg,bg,label]) => {
+          const score = contrast(fg,bg)
+          return <button data-example data-fg={fg} data-bg={bg} aria-label={`Test ${label}, ${fg} on ${bg}, ${score.toFixed(2)} to 1, AA ${score >= 4.5 ? 'pass' : 'fail'}`}>
+            <span class="swatch" style={{color:fg,backgroundColor:bg}}>Aa</span>
+            <span>{label}<small>{fg} on {bg}</small></span>
+            <span class="verdict">{score.toFixed(2)}:1 · {score >= 4.5 ? 'Pass' : 'Fail'}</span>
+          </button>
+        })}
+      </div>
+      <h3>Why does gray text on white fail?</h3>
+      <p>The two gray captions look almost identical. On white, #777777 reaches 4.48:1. Reducing each RGB channel from 119 to 118 gives #767676 and raises the ratio to 4.54:1. That tiny change crosses the AA threshold. For a small caption in a thin font, try a darker gray such as #595959 to give readers more contrast.</p>
+      <h3>Can I use my brand color for a button?</h3>
+      <p>Try the blue button above. White text on #2563EB scores 5.17:1, enough for an AA label. Now consider a yellow button. White text on #FFCC00 scores only 1.51:1. Switch the label to navy #0F172A and the ratio rises to 11.81:1 while the yellow stays the same.</p>
+    </section>
+    <section id="how-to">
+      <h2>How to check text and UI colors</h2>
+      <ol>
+        <li><strong>Choose the two colors that touch.</strong> For a button label, compare the letters with the button fill. For an input with a border that identifies the field, compare the border with the surrounding surface.</li>
+        <li><strong>Enter your colors.</strong> Paste a three- or six-digit HEX code into each field, or open the color picker. Use Foreground for the text or icon and Background for the surface behind it.</li>
+        <li><strong>Read the matching row.</strong> A 16 px label uses Normal text. A meaningful search icon uses UI components. A passing icon can sit next to a failing label even if both use the same color.</li>
+        <li><strong>Adjust and retest.</strong> When normal text fails AA, select “Adjust foreground for AA text” to change its lightness while keeping the background. Use the sliders for finer control or to meet AAA.</li>
+        <li><strong>Try real content.</strong> Choose “Edit text” and enter a price, error message or paragraph. Use “Share link” to send the two colors to a teammate. The link leaves your preview text out.</li>
+      </ol>
+      <h3>Check every state of a form</h3>
+      <p>A field can pass when filled and fail when empty. Test the placeholder against the field fill, then repeat for entered text and error messages. Check the focus indicator against its surroundings. If an error turns a border red, include a written explanation so people can identify the issue without relying on color alone.</p>
+    </section>
+    <section id="ratio">
+      <h2>How the contrast ratio is calculated</h2>
+      <p>ContrastKit converts the red, green and blue channels of each sRGB color to linear values. It then calculates <a href="https://www.w3.org/TR/WCAG22/#dfn-relative-luminance">relative luminance</a>, a measure of brightness that gives green more weight than red or blue. The lighter color goes on top in the formula.</p>
+      <p class="formula">(Lighter luminance + 0.05) / (Darker luminance + 0.05)</p>
+      <p>Black has a luminance of 0 and white has a luminance of 1. Dividing 1.05 by 0.05 gives 21:1, the highest possible ratio. Identical colors give 1:1. Swapping the foreground and background preserves the ratio, although the text may feel different to read.</p>
+      <p>The checker displays two decimal places and uses the full result for pass or fail. A ratio of 4.499:1 displays as 4.50:1 and still falls short of AA for normal text.</p>
+    </section>
+    <section id="faq">
+      <h2>Common questions about accessible colors</h2>
+      <details><summary>How do I test text over a photo or gradient?</summary>
+        <p>Sample the background in several places beneath the letters. For white text, start with the lightest area. For black text, start with the darkest. Test each pair and use the lowest ratio. Check mobile crops too. If images change frequently, a solid panel behind the text gives you a predictable background.</p>
+      </details>
+      <details><summary>Can I check transparent colors?</summary>
+        <p>The checker accepts solid HEX colors. For a translucent layer, use the final blended color. For example, a 50% black overlay on white typically renders near #808080 in sRGB. Sample the flat area away from the smoothed edges of letters, where pixels blend into the background.</p>
+      </details>
+      <details><summary>Does a dark theme need different ratios?</summary>
+        <p>The same thresholds apply in both themes. Test each surface separately. Light gray text that works on a nearly black page can lose contrast on a lighter dialog or a selected menu item.</p>
+      </details>
+      <details><summary>Do logos and disabled buttons have to pass?</summary>
+        <p>Text that forms part of a logo and text in inactive controls are exempt from the WCAG minimum text contrast requirement. A muted label on an active button still needs to pass. Keeping disabled options legible can help users see which actions might become available.</p>
+      </details>
+      <details><summary>Does a passing result mean my page meets WCAG?</summary>
+        <p>A pass covers one color pair for the selected use. A complete review also checks keyboard operation, text resizing, accessible names and other requirements. Use the <a href="https://www.w3.org/WAI/WCAG22/quickref/">W3C accessibility checklist</a> to plan the rest of your review.</p>
+      </details>
+    </section>
+  </div>
+</article>
+
+<style>
+  article {display:grid;grid-template-columns:26% minmax(0,1fr);gap:6%;border-top:1px solid var(--line);padding-top:42px}
+  .contents {position:sticky;top:32px;display:grid;gap:4px}
+  .contents strong {font-size:19px;letter-spacing:-.03em;margin-bottom:10px}
+  .contents a {justify-content:start;color:var(--muted);padding:8px 0}
+  .contents a:hover,.contents a:last-child {color:var(--accent)}
+  .contents a:last-child {margin-top:12px}
+  section {scroll-margin-top:24px}
+  section+section {border-top:1px solid var(--line);margin-top:40px;padding-top:34px}
+  h2 {display:flex;align-items:center;gap:13px;font-size:clamp(22px,2.3vw,29px);line-height:1.28;margin-bottom:16px}
+  h3 {font-size:19px;letter-spacing:-.02em;margin:26px 0 0}
+  p,li {line-height:1.75;color:var(--muted)}
+  p a {font-size:inherit}
+  strong {color:var(--ink)}
+  li+li {margin-top:14px}
+  li::marker {font-weight:800;color:var(--accent)}
+  ol {padding-left:24px}
+  li {padding-left:6px}
+  table,.pairs {width:100%;margin-top:22px;background:var(--surface);border-radius:15px;border:1px solid var(--line);border-spacing:0;overflow:hidden}
+  th,td {text-align:left;padding:14px;font-size:15px}
+  thead {background:var(--hover)}
+  tbody :is(th,td),.pairs button+button {border-top:1px solid var(--line)}
+  .pairs button {width:100%;height:auto;padding:14px 18px;gap:14px;border-radius:0;text-align:left;font-size:16px}
+  .pairs button:focus-visible {outline-offset:-3px}
+  .swatch {padding:8px 12px;border:1px solid #8884;border-radius:10px;font-size:22px;letter-spacing:-.05em}
+  small {position:static;display:block;font-weight:600;color:var(--muted)}
+  .verdict {margin-left:auto;font-size:14px;display:flex;align-items:center;gap:6px}
+  .formula {color:var(--ink);background:var(--hover);border-radius:12px;padding:16px;text-align:center;font-weight:750;margin:18px 0}
+  @media(max-width:840px){
+    article {display:block;padding-top:26px}
+    .contents {display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:28px}
+    .contents strong {width:100%;margin:0}
+    .contents a,.contents a:last-child {margin:0;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+  }
+  @media(max-width:560px){
+    th,td {padding:10px 7px;font-size:13px}
+    .pairs button {display:grid;grid-template-columns:auto 1fr;gap:3px 12px;padding:12px;font-size:15px}
+    .swatch {grid-row:1/3}
+    .verdict {grid-column:2;grid-row:2;margin:0;font-size:13px}
+  }
+</style>

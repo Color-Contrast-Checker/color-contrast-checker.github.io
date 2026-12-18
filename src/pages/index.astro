@@ -1,0 +1,114 @@
+---
+import '@fontsource-variable/manrope/index.css'
+import '../styles.css'
+import ContrastGuide from '../components/Guide.astro'
+import { contrast, ramp } from '../color.js'
+const colors = ['#4935D4','#E7E3FF']
+const score = contrast(colors[0],colors[1])
+const github = 'https://github.com/' + (process.env.GITHUB_REPOSITORY || 'anliberant')
+const title = 'Color Contrast Checker – WCAG 2.2 AA & AAA | ContrastKit'
+const description = 'Check the contrast ratio between text and background colors. Test WCAG 2.2 AA and AAA requirements, preview your colors and share an accessible color pair.'
+const preview = new URL('/og-image.png', Astro.site).href
+const previewAlt = 'ContrastKit Color Contrast Checker for WCAG 2.2 AA and AAA'
+const schema = {'@context':'https://schema.org','@type':'WebApplication',name:'ContrastKit Color Contrast Checker',url:Astro.site,image:preview,description,applicationCategory:'DesignApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <link rel="canonical" href={Astro.site}/>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <meta name="theme-color" content="#4935d4"/>
+  <meta property="og:site_name" content="ContrastKit"/>
+  <meta property="og:image" content={preview}/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content={previewAlt}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content={title}/>
+  <meta name="twitter:description" content={description}/>
+  <meta name="twitter:image" content={preview}/>
+  <meta name="twitter:image:alt" content={previewAlt}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={Astro.site}/>
+  <meta property="og:type" content="website"/>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+  <script is:inline>try {document.documentElement.classList.toggle('dark',localStorage.contrastKitTheme==='dark')} catch {}</script>
+</head>
+<body>
+<header><nav>
+  <a class="logo" href="/"><img src="/favicon.svg" width="34" height="34" alt=""/>ContrastKit</a>
+  <a href="#guide" aria-label="WCAG guide"><span>WCAG</span> guide</a>
+  <button id="theme" aria-label="Dark mode"><span>Dark</span><span>Light</span></button>
+  <button id="share">Share<span> link</span></button>
+</nav></header>
+<main id="checker">
+  <div class="intro">
+    <div><h1>Color Contrast Checker</h1>
+    <p>Check text and background colors against WCAG 2.2 accessibility standards.</p></div>
+    <div class="actions">
+      <button id="random">Randomize</button>
+      <button id="reset" title="Reset colors" aria-label="Reset colors">Reset</button>
+    </div>
+  </div>
+  <section class="pair" aria-label="Select colors">
+    {colors.map((hex,i)=>{
+      const name = i ? 'Background' : 'Foreground'
+      return <div class="panel" style={`background:${hex};color:${i?'#18162b':'white'}`}>
+        <div class="top">
+          <label for={name}>{name}</label>
+          <label class="pick" title={'Pick '+name.toLowerCase()+' color'}>Pick color
+            <input type="color" aria-label={'Pick '+name.toLowerCase()} value={hex}/>
+          </label>
+        </div>
+        <div class="code">
+          <input type="text" id={name} value={hex} spellcheck="false" autocomplete="off" aria-describedby={name+'-hint'}/>
+          <button aria-label={'Copy '+name.toLowerCase()} title="Copy HEX">Copy</button>
+          <small hidden id={name+'-hint'}>Use 3 or 6 HEX digits</small>
+        </div>
+        <div class="slider"><input type="range" min="0" max="100" step=".1" value={ramp(hex).light} aria-label={name+' lightness'}/></div>
+      </div>
+    })}
+    <button id="swap" aria-label="Swap colors" title="Swap colors">Swap</button>
+  </section>
+  <section class="results" aria-label="Contrast results" aria-live="polite" aria-atomic="true">
+    <div class="ratio">
+      <h2>Contrast ratio <a href="#ratio" aria-label="About contrast ratio">How?</a></h2>
+      <div class="number"><strong>{score.toFixed(2)}</strong><span>:1</span></div>
+      <div class="meter"><i></i></div>
+    </div>
+    <div class="checks">
+      {['Normal text','Large text','UI components'].map((name,i)=>
+        <div class="row">
+          <div>{name}</div>
+          {[[4.5,7],[3,4.5],[3]][i].map((threshold,j)=>
+            <span data-min={threshold} class:list={{fail:score<threshold}} title={threshold+':1 minimum'}>
+              {j?'AAA':'AA'} <em>{score>=threshold?'Pass':'Fail'}</em>
+            </span>)}
+        </div>)}
+    </div>
+  </section>
+  <button hidden id="fix">Adjust foreground for AA text</button>
+  <section class="preview">
+    <div class="top"><h2>Live preview</h2><button id="edit">Edit text</button></div>
+    <div class="sample"><div aria-hidden="true">Aa</div><div id="example" contenteditable="plaintext-only" role="textbox" aria-label="Preview text" aria-multiline="true">The quick brown fox jumps over the lazy dog.</div></div>
+  </section>
+  <ContrastGuide />
+</main>
+<footer>
+  <span>© {new Date().getFullYear()} ContrastKit</span>
+  <a href={github}>GitHub</a>
+</footer>
+<div role="status" id="toast"></div>
+<script>import '../checker.js'</script>
+</body>
+</html>
