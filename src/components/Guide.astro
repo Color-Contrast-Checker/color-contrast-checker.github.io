@@ -73,7 +73,7 @@ const sections = [
     </section>
     <section id="ratio">
       <h2>How the contrast ratio is calculated</h2>
-      <p>ContrastKit converts the red, green and blue channels of each sRGB color to linear values. It then calculates <a href="https://www.w3.org/TR/WCAG22/#dfn-relative-luminance">relative luminance</a>, a measure of brightness that gives green more weight than red or blue. The lighter color goes on top in the formula.</p>
+      <p>Color Contrast Checker converts the red, green and blue channels of each sRGB color to linear values. It then calculates <a href="https://www.w3.org/TR/WCAG22/#dfn-relative-luminance">relative luminance</a>, a measure of brightness that gives green more weight than red or blue. The lighter color goes on top in the formula.</p>
       <p class="formula">(Lighter luminance + 0.05) / (Darker luminance + 0.05)</p>
       <p>Black has a luminance of 0 and white has a luminance of 1. Dividing 1.05 by 0.05 gives 21:1, the highest possible ratio. Identical colors give 1:1. Swapping the foreground and background preserves the ratio, although the text may feel different to read.</p>
       <p>The checker displays two decimal places and uses the full result for pass or fail. A ratio of 4.499:1 displays as 4.50:1 and still falls short of AA for normal text.</p>
@@ -140,3 +140,4 @@ const sections = [
     .verdict {grid-column:2;grid-row:2;margin:0;font-size:13px}
   }
 </style>
+

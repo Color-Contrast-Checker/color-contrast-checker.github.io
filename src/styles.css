@@ -6,6 +6,8 @@ button,input{color:inherit;font:inherit;border:0;background:none;padding:0;min-w
 button,a,summary,.pick,input[type=range]{cursor:pointer}
 button,a,.pick,.top,nav,.intro,.actions,.code,.slider,.row,.row>*,.number,summary,.sample,.ratio h2{display:flex;align-items:center}
 a{color:inherit;text-decoration:none}
+.skip-link{position:fixed;top:12px;left:12px;z-index:10;transform:translateY(-160%);background:var(--ink);color:var(--surface);padding:10px 14px;border-radius:10px;box-shadow:0 4px 14px #13132e26}
+.skip-link:focus{transform:translateY(0)}
 button,a,.pick{gap:8px;font-size:14px;font-weight:700;justify-content:center}
 button,.pick{height:40px;min-width:40px;border-radius:10px}
 button:hover{background:var(--hover)}
@@ -42,7 +44,29 @@ p{color:var(--muted);margin-top:10px}
 .pick{position:relative;overflow:hidden;padding:0 12px}
 .top .pick,.code button{font-size:14px}
 .code button{padding:0 8px;flex:none;text-decoration:underline;text-underline-offset:4px}
-.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.system input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#picker{width:min(350px,95vw);padding:16px;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:var(--surface);box-shadow:0 18px 70px #10102e38}
+#picker::backdrop{background:#11112633}
+.picker-head,.picker-bottom,#picker>label{display:flex;align-items:center;gap:8px}
+.picker-head h2{font-size:18px;margin-right:auto}
+.picker-head .swatch,.picker-head .close{width:32px;height:32px;min-width:32px;border-radius:50%;border:1px solid var(--line)}
+.picker-head .swatch{background:var(--chosen)}
+.picker-head .close{font:24px/1 Arial,sans-serif}
+.spectrum{height:clamp(100px,26vh,185px);margin:18px 0 12px;position:relative;touch-action:none;cursor:crosshair;border-radius:8px;background:linear-gradient(transparent,black),linear-gradient(to right,white,var(--tone));box-shadow:inset 0 0 0 1px #8884}
+.spectrum i{position:absolute;pointer-events:none;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:17px;height:17px;border-radius:50%;border:2px solid white;background:var(--chosen);box-shadow:0 0 0 1px #0006,0 1px 4px #0005}
+#picker>label{justify-content:space-between;font-size:13px;font-weight:700;min-height:32px}
+#picker input[type=range]{width:68%;margin:0;accent-color:var(--accent)}
+#picker .hue{appearance:none;height:10px;border-radius:8px;background:linear-gradient(to right,red,yellow,lime,cyan,blue,magenta,red)}
+.hue::-webkit-slider-thumb{appearance:none;background:var(--tone);width:18px;height:18px;border:2px solid white;box-shadow:0 0 0 1px #0006;border-radius:50%}
+.picker-bottom{margin-top:14px;font-size:13px}
+.picker-bottom>*{border-radius:9px;height:38px;font-weight:700}
+.picker-bottom .hex,.system{border:1px solid var(--line);text-align:center}
+.picker-bottom .hex{width:6.5em}
+.picker-bottom .hex[aria-invalid=true]{border-color:#e03956}
+.system{position:relative;overflow:hidden;display:grid;place-items:center;flex:1}
+.system:focus-within{outline:2px solid var(--accent)}
+.done{padding:0 12px;background:var(--accent);color:var(--surface)}
+.done:hover{background:var(--accent);opacity:.9}
 .pick:hover{background:color-mix(in srgb,currentColor 20%,transparent)}
 .code{position:relative;justify-content:center;margin:42px 0 48px;gap:7px}
 .code input{width:4.85em;text-align:center;font-size:clamp(38px,4.6vw,58px);font-weight:800;line-height:1.25;letter-spacing:-.045em;border-radius:6px;text-transform:uppercase}

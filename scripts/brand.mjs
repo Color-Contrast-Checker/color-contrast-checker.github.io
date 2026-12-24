@@ -33,7 +33,7 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" 
   <rect width="1200" height="630" fill="#f8f9fc"/>
   <g transform="translate(72 66) scale(1.55)">${mark}</g>
   <g font-family="Arial, sans-serif" font-weight="bold" fill="#171824">
-    <text x="142" y="108" font-size="39" letter-spacing="-1">ContrastKit</text>
+    <text x="142" y="108" font-size="39" letter-spacing="-1">Color Contrast Checker</text>
     <g font-size="97" letter-spacing="-5">
       <text x="70" y="287">Color Contrast</text>
       <text x="70" y="390">Checker</text>
@@ -52,3 +52,4 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" 
   </g>
 </svg>`
 await sharp(Buffer.from(card)).png().toFile('public/og-image.png')
+

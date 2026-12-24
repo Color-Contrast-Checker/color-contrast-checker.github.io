@@ -1,8 +1,8 @@
-# ContrastKit — Color Contrast Checker
+# Color Contrast Checker — Color Contrast Checker
 
-Can people read your button labels, captions and error messages? **ContrastKit** is a free browser tool that checks two colors against WCAG 2.2 contrast requirements and helps you find a readable combination.
+Can people read your button labels, captions and error messages? **Color Contrast Checker** is a free browser tool that checks two colors against WCAG 2.2 contrast requirements and helps you find a readable combination.
 
-[![ContrastKit showing purple and lavender text samples with a contrast ratio of 6.13 to 1](public/og-image.png)](https://color-contrast-checker.github.io/)
+[![Color Contrast Checker showing purple and lavender text samples with a contrast ratio of 6.13 to 1](public/og-image.png)](https://color-contrast-checker.github.io/)
 
 **[Open the color contrast checker](https://color-contrast-checker.github.io/)** · [Read the WCAG guide](https://color-contrast-checker.github.io/#guide)
 
@@ -15,7 +15,7 @@ These two grays look almost identical on white. Only one passes WCAG AA for norm
 | [`#777777`](https://color-contrast-checker.github.io/?fg=777777&bg=FFFFFF) | `#FFFFFF` | 4.48:1 | Fail |
 | [`#767676`](https://color-contrast-checker.github.io/?fg=767676&bg=FFFFFF) | `#FFFFFF` | 4.54:1 | Pass |
 
-[Try the first pair](https://color-contrast-checker.github.io/?fg=777777&bg=FFFFFF) and select **Adjust foreground for AA text**. ContrastKit darkens the gray just enough to pass while keeping the white background intact.
+[Try the first pair](https://color-contrast-checker.github.io/?fg=777777&bg=FFFFFF) and select **Adjust foreground for AA text**. Color Contrast Checker darkens the gray just enough to pass while keeping the white background intact.
 
 ## Check a design in seconds
 
@@ -24,4 +24,5 @@ These two grays look almost identical on white. Only one passes WCAG AA for norm
 3. **Preview your own words.** Replace the sample text with a real label or message. Swap the colors to see how the reverse combination reads.
 4. **Share the exact pair.** Copy the URL from your browser’s address bar and send it to a teammate. Your custom preview text stays out of the link.
 
-ContrastKit runs in your browser. No account or installation required.
+Color Contrast Checker runs in your browser. No account or installation required.
+

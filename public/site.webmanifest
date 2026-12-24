@@ -1,6 +1,6 @@
 {
-  "name": "ContrastKit Color Contrast Checker",
-  "short_name": "ContrastKit",
+  "name": "Color Contrast Checker",
+  "short_name": "Color Contrast Checker",
   "start_url": "/",
   "display": "standalone",
   "theme_color": "#4935d4",
@@ -11,3 +11,4 @@
     {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
+

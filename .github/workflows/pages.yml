@@ -1,4 +1,4 @@
-name: Publish ContrastKit
+name: Publish Color Contrast Checker
 on:
   push:
     branches: [main]

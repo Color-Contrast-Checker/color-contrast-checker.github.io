@@ -1,6 +1,14 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {contrast,normalize,ramp} from '../src/color.js'
+import {contrast,normalize,ramp,toHSV,fromHSV} from '../src/color.js'
+
+test('picker preserves exact HEX values and hue on gray',()=>{
+  for (const hex of ['#000000','#FFFFFF','#777777','#4935D4','#E7E3FF','#FF1245','#00FF00','#00F0FF']) {
+    assert.equal(fromHSV(...toHSV(hex)),hex)
+  }
+  assert.equal(toHSV('#777777',270)[0],270)
+  assert.equal(fromHSV(360,1,1),'#FF0000')
+})
 
 test('HEX inputs',()=>{
   assert.equal(normalize(' f0a '),'#FF00AA')

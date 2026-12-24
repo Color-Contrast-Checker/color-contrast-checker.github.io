@@ -1,4 +1,5 @@
 import { contrast, normalize, ramp } from './color.js'
+import { openPicker } from './picker.js'
 
 const $ = selector => document.querySelector(selector)
 const panels = [...document.querySelectorAll('.panel')]
@@ -32,7 +33,6 @@ function render(active) {
       field.removeAttribute('aria-invalid')
       panel.querySelector('small').hidden = true
     }
-    panel.querySelector('[type=color]').value = hex
     const range = panel.querySelector('[type=range]')
     if(range !== active) range.value = ramps[i].light
     range.style.setProperty('--mid',ramps[i].at(50))
@@ -71,9 +71,9 @@ function syncUrl(hash = location.hash) {
 
 panels.forEach((panel,i) => {
   const field = panel.querySelector('[type=text]')
-  const picker = panel.querySelector('[type=color]')
+  const picker = panel.querySelector('.pick')
   const range = panel.querySelector('[type=range]')
-  panel.querySelector('button').onclick = () => copy(colors[i],'HEX copied')
+  panel.querySelector('.code button').onclick = () => copy(colors[i],'HEX copied')
   field.onfocus = () => field.select()
   field.oninput = () => {
     const hex = normalize(field.value)
@@ -87,16 +87,16 @@ panels.forEach((panel,i) => {
   }
   field.onblur = () => { render(); syncUrl() }
   field.onkeydown = e => { if(e.key==='Enter' && normalize(field.value)) field.blur() }
-  picker.oninput = () => {
-    colors[i] = picker.value.toUpperCase()
-    ramps[i] = ramp(colors[i])
+  picker.onclick = () => openPicker(field.id, colors[i], hex => {
+    colors[i] = hex
+    ramps[i] = ramp(hex)
     render(picker)
-  }
+  }, syncUrl)
   range.oninput = () => {
     colors[i] = ramps[i].at(Number(range.value))
     render(range)
   }
-  range.onchange = picker.onchange = () => syncUrl()
+  range.onchange = () => syncUrl()
 })
 
 $('#swap').onclick = () => {
@@ -126,7 +126,7 @@ $('#theme').setAttribute('aria-pressed',String(document.documentElement.classLis
 $('#theme').onclick = () => {
   const dark = document.documentElement.classList.toggle('dark')
   $('#theme').setAttribute('aria-pressed',String(dark))
-  try { localStorage.contrastKitTheme = dark ? 'dark' : 'light' } catch {}
+  try { localStorage.colorContrastCheckerTheme = dark ? 'dark' : 'light' } catch {}
 }
 document.querySelectorAll('[data-example]').forEach(button => {
   button.onclick = () => {
@@ -136,3 +136,4 @@ document.querySelectorAll('[data-example]').forEach(button => {
   }
 })
 render()
+

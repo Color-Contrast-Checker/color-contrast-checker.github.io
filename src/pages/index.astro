@@ -6,11 +6,11 @@ import { contrast, ramp } from '../color.js'
 const colors = ['#4935D4','#E7E3FF']
 const score = contrast(colors[0],colors[1])
 const github = 'https://github.com/Color-Contrast-Checker/color-contrast-checker.github.io'
-const title = 'Color Contrast Checker – WCAG 2.2 AA & AAA | ContrastKit'
+const title = 'Color Contrast Checker – WCAG 2.2 AA & AAA'
 const description = 'Check the contrast ratio between text and background colors. Test WCAG 2.2 AA and AAA requirements, preview your colors and share an accessible color pair.'
 const preview = new URL('/og-image.png', Astro.site).href
-const previewAlt = 'ContrastKit Color Contrast Checker for WCAG 2.2 AA and AAA'
-const schema = {'@context':'https://schema.org','@type':'WebApplication',name:'ContrastKit Color Contrast Checker',url:Astro.site,image:preview,description,applicationCategory:'DesignApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}
+const previewAlt = 'Color Contrast Checker for WCAG 2.2 AA and AAA'
+const schema = {'@context':'https://schema.org','@type':'WebApplication',name:'Color Contrast Checker',url:Astro.site,image:preview,description,applicationCategory:'DesignApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}
 ---
 <html lang="en">
 <head>
@@ -26,7 +26,7 @@ const schema = {'@context':'https://schema.org','@type':'WebApplication',name:'C
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
   <link rel="manifest" href="/site.webmanifest"/>
   <meta name="theme-color" content="#4935d4"/>
-  <meta property="og:site_name" content="ContrastKit"/>
+  <meta property="og:site_name" content="Color Contrast Checker"/>
   <meta property="og:image" content={preview}/>
   <meta property="og:image:type" content="image/png"/>
   <meta property="og:image:width" content="1200"/>
@@ -42,14 +42,15 @@ const schema = {'@context':'https://schema.org','@type':'WebApplication',name:'C
   <meta property="og:url" content={Astro.site}/>
   <meta property="og:type" content="website"/>
   <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
-  <script is:inline>try {document.documentElement.classList.toggle('dark',localStorage.contrastKitTheme==='dark')} catch {}</script>
+  <script is:inline>try {document.documentElement.classList.toggle('dark',localStorage.colorContrastCheckerTheme==='dark')} catch {}</script>
 </head>
 <body>
+<a class="skip-link" href="#checker">Skip to checker</a>
 <header><nav>
-  <a class="logo" href="/"><img src="/favicon.svg" width="34" height="34" alt=""/>ContrastKit</a>
+  <a class="logo" href="/" translate="no"><img src="/favicon.svg" width="34" height="34" alt=""/>Color Contrast Checker</a>
   <a href="#guide" aria-label="WCAG guide"><span>WCAG</span> guide</a>
   <button id="theme" aria-label="Dark mode"><span>Dark</span><span>Light</span></button>
-  <a id="star" href={github} target="_blank" rel="noopener noreferrer" aria-label="Star ContrastKit on GitHub (opens in a new tab)">
+  <a id="star" href={github} target="_blank" rel="noopener noreferrer" aria-label="Star Color Contrast Checker on GitHub (opens in a new tab)">
     <span aria-hidden="true">★</span> Star<span class="destination">on GitHub</span>
   </a>
 </nav></header>
@@ -68,12 +69,10 @@ const schema = {'@context':'https://schema.org','@type':'WebApplication',name:'C
       return <div class="panel" style={`background:${hex};color:${i?'#18162b':'white'}`}>
         <div class="top">
           <label for={name}>{name}</label>
-          <label class="pick" title={'Pick '+name.toLowerCase()+' color'}>Pick color
-            <input type="color" aria-label={'Pick '+name.toLowerCase()} value={hex}/>
-          </label>
+          <button class="pick" aria-haspopup="dialog" aria-controls="picker" aria-label={'Pick '+name.toLowerCase()+' color'}>Pick color</button>
         </div>
         <div class="code">
-          <input type="text" id={name} value={hex} spellcheck="false" autocomplete="off" aria-describedby={name+'-hint'}/>
+          <input type="text" id={name} name={name.toLowerCase()} value={hex} spellcheck="false" autocomplete="off" inputmode="text" aria-describedby={name+'-hint'}/>
           <button aria-label={'Copy '+name.toLowerCase()} title="Copy HEX">Copy</button>
           <small hidden id={name+'-hint'}>Use 3 or 6 HEX digits</small>
         </div>
@@ -106,8 +105,24 @@ const schema = {'@context':'https://schema.org','@type':'WebApplication',name:'C
   </section>
   <ContrastGuide />
 </main>
+<dialog id="picker" aria-labelledby="picker-title">
+  <div class="picker-head">
+    <h2 id="picker-title"></h2>
+    <span class="swatch" aria-hidden="true"></span>
+    <button class="close" aria-label="Close color picker" autofocus>×</button>
+  </div>
+  <div class="spectrum" aria-hidden="true"><i></i></div>
+  <label>Hue<input type="range" max="360" class="hue"/></label>
+  <label>Saturation<input type="range" max="100" class="saturation"/></label>
+  <label>Brightness<input type="range" max="100" class="brightness"/></label>
+  <div class="picker-bottom">
+    <input class="hex" aria-label="HEX color" maxlength="7" spellcheck="false" autocomplete="off"/>
+    <label class="system">System picker<input type="color" aria-label="System picker"/></label>
+    <button class="done">Done</button>
+  </div>
+</dialog>
 <footer>
-  <span>© {new Date().getFullYear()} ContrastKit</span>
+  <span>© {new Date().getFullYear()} Color Contrast Checker</span>
   <a href={github}>GitHub</a>
 </footer>
 <div role="status" id="toast"></div>

@@ -1,0 +1,27 @@
+# Color Contrast Checker
+
+> A free browser-based color contrast checker for WCAG 2.2 AA and AAA.
+
+Color Contrast Checker lets designers and developers compare foreground and background HEX colors, calculate the WCAG contrast ratio, preview real text, adjust failing colors, and share exact color pairs through URL parameters.
+
+## Main resource
+
+- [Color Contrast Checker](https://color-contrast-checker.github.io/): interactive checker, live preview, WCAG guide, examples, and FAQ.
+
+## Key facts
+
+- Free to use in a browser.
+- No account or installation required.
+- Supports WCAG 2.2 AA and AAA thresholds.
+- Checks normal text, large text, and essential UI components.
+- Accepts 3- and 6-digit HEX colors.
+- Shareable pair URLs use `?fg=...&bg=...`.
+- A passing contrast pair does not replace a complete accessibility audit.
+
+## Primary topics
+
+- color contrast checker
+- WCAG 2.2 contrast ratio
+- accessible color combinations
+- AA and AAA contrast requirements
+- text and background color accessibility
