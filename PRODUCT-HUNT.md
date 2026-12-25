@@ -102,6 +102,62 @@ Use these three entries in the Product Hunt **Features and Specs** fields:
 
 **Point 4:** Share the exact pair with a URL; everything runs free in the browser.
 
+## Product Hunt Listing profile
+
+Use these values in the Listing editor:
+
+**What can someone do with it?**
+
+Tests color contrast ratios against WCAG 2.2 AA and AAA guidelines.
+
+**Product name**
+
+Color Contrast Checker
+
+**Category**
+
+Design
+
+**Platform**
+
+Select **Web** only. Do not select iOS, Android, macOS, Windows, Linux, API, or CLI because this version is a browser-based web tool.
+
+**Who is it most useful for?**
+
+Add these audiences one at a time:
+
+- Designers
+- Frontend developers
+- UX/UI designers
+- Accessibility teams
+- Open-source maintainers
+
+**What should visitors know next?**
+
+Color Contrast Checker is a free, privacy-friendly tool for designers and developers who need to verify accessible text, background, and UI colors. Paste HEX values or use the picker, see the live ratio, check AA/AAA results, adjust a color just enough to pass, and share the exact pair with a URL. No account, installation, upload, or tracking required.
+
+**Pricing**
+
+Free. Starting requires no account.
+
+**Promo code**
+
+Leave the promo code empty. A discount code is not meaningful for a free product; remove `SAVE20` and the 20% off value.
+
+**Open source**
+
+Enable this only if the GitHub repository is public and you want the listing to show it as open source. Repository: https://github.com/Color-Contrast-Checker/color-contrast-checker.github.io
+
+**Limits visitors should know**
+
+Add these optional limits one at a time:
+
+- Checks solid HEX colors, not gradients or transparency directly
+- Checks one foreground/background pair at a time
+- A passing ratio does not replace a complete accessibility audit
+
+Do not add “No account required” as a product limit; it belongs in the access or description fields.
+
 ## Questions & Answers
 
 ### What makes WCAG 2.2 AA & AAA unique?
